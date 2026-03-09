@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amadou Gueye — Chef de Projet IT</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,800;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --white:#ffffff;
+  --off:#f7f5f0;
+  --ink:#111111;
+  --mid:#555555;
+  --light:#e8e4dc;
+  --teal:#007a6e;
+  --teal-light:#e8f4f3;
+  --coral:#e8533a;
+  --amber:#f5a623;
+  --ink-soft:rgba(17,17,17,0.07);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--light);
+}
+.logo{
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;
+  letter-spacing:-0.02em;color:var(--ink);
+}
+.logo span{color:var(--teal);}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{
+  font-size:0.78rem;font-weight:600;letter-spacing:0.04em;
+  text-transform:uppercase;color:var(--mid);
+  text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--teal);}
+.lang-toggle{
+  display:flex;border:1.5px solid var(--light);overflow:hidden;
+  border-radius:4px;margin-left:1.5rem;
+}
+.lang-toggle button{
+  padding:0.3rem 0.8rem;border:none;background:transparent;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;
+  font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;color:var(--mid);transition:all 0.2s;
+}
+.lang-toggle button.active{background:var(--ink);color:var(--white);}
+
+/* ── HERO ── */
+.hero{
+  padding:9rem 3rem 6rem;
+  background:var(--white);
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:4rem;
+  align-items:center;
+  border-bottom:1px solid var(--light);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;right:-100px;top:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,var(--teal-light) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:var(--teal-light);color:var(--teal);
+  border:1px solid rgba(0,122,110,0.2);
+  font-weight:600;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.45rem 1rem;border-radius:100px;
+  margin-bottom:1.8rem;
+}
+.hero-eyebrow::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--teal);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+.hero-name{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:clamp(3.2rem,6.5vw,5.5rem);
+  line-height:0.95;letter-spacing:-0.03em;
+  margin-bottom:1.5rem;
+  color:var(--ink);
+}
+.hero-name em{
+  font-style:italic;font-weight:300;color:var(--teal);
+  display:block;
+}
+.hero-tagline{
+  font-size:1.05rem;color:var(--mid);line-height:1.7;
+  max-width:520px;margin-bottom:2.5rem;
+}
+.hero-tagline strong{color:var(--ink);font-weight:600;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--teal);color:var(--white);
+  font-weight:600;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;
+  padding:0.9rem 2rem;text-decoration:none;
+  border-radius:3px;transition:all 0.2s;
+}
+.btn-primary:hover{background:#005f55;transform:translateY(-1px);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1.5px solid var(--ink);color:var(--ink);
+  font-weight:600;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;
+  padding:0.9rem 2rem;text-decoration:none;
+  border-radius:3px;transition:all 0.2s;
+}
+.btn-secondary:hover{background:var(--ink);color:var(--white);}
+
+/* Hero right card */
+.hero-card{
+  background:var(--off);border-radius:12px;
+  padding:2.5rem;
+  display:flex;flex-direction:column;gap:1.8rem;
+}
+.hero-stat{
+  display:flex;align-items:center;gap:1.2rem;
+  padding-bottom:1.8rem;
+  border-bottom:1px solid var(--light);
+}
+.hero-stat:last-child{border-bottom:none;padding-bottom:0;}
+.hs-num{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:2.6rem;line-height:1;color:var(--ink);
+  min-width:80px;
+}
+.hs-num sup{font-size:1.1rem;color:var(--teal);}
+.hs-label{font-size:0.82rem;color:var(--mid);line-height:1.4;}
+.hs-label strong{color:var(--ink);font-weight:600;display:block;margin-bottom:0.1rem;}
+
+/* ── SHARED ── */
+section{padding:6rem 3rem;}
+.eyebrow{
+  font-weight:600;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--teal);}
+h2.heading{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1.05;letter-spacing:-0.02em;
+  margin-bottom:3rem;
+}
+h2.heading em{font-style:italic;font-weight:300;color:var(--teal);}
+
+/* ── ABOUT ── */
+.about-section{background:var(--off);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.about-body{font-size:0.95rem;color:var(--mid);line-height:1.85;}
+.about-body strong{color:var(--ink);font-weight:600;}
+.about-body p+p{margin-top:1.2rem;}
+.domains{margin-top:2rem;display:flex;flex-direction:column;gap:0.8rem;}
+.domain-item{
+  display:flex;align-items:center;gap:1.2rem;
+  background:var(--white);
+  border:1px solid var(--light);
+  border-radius:8px;
+  padding:1.2rem 1.5rem;
+  transition:all 0.25s;cursor:default;
+}
+.domain-item:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(0,122,110,0.1);transform:translateX(4px);}
+.domain-icon{
+  width:42px;height:42px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.d1{background:rgba(0,122,110,0.1);}
+.d2{background:rgba(232,83,58,0.1);}
+.d3{background:rgba(245,166,35,0.1);}
+.domain-label{font-weight:600;font-size:0.9rem;}
+.domain-sub{font-size:0.72rem;color:var(--mid);margin-top:0.15rem;}
+.about-contact{
+  margin-top:2rem;
+  display:flex;flex-direction:column;gap:0.7rem;
+}
+.contact-line{
+  display:flex;align-items:center;gap:0.8rem;
+  font-size:0.82rem;color:var(--mid);
+}
+.contact-line a{color:var(--mid);text-decoration:none;transition:color 0.2s;}
+.contact-line a:hover{color:var(--teal);}
+.ci{
+  width:30px;height:30px;border-radius:6px;
+  background:var(--light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;flex-shrink:0;
+}
+
+/* ── METRICS ── */
+.metrics-section{
+  background:var(--teal);
+  padding:5rem 3rem;
+}
+.metrics-section .eyebrow{color:rgba(255,255,255,0.6);}
+.metrics-section .eyebrow::before{background:rgba(255,255,255,0.4);}
+.metrics-section h2.heading{color:var(--white);}
+.metrics-section h2.heading em{color:rgba(255,255,255,0.5);}
+.metrics-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.metric-card{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:10px;padding:2rem;
+  transition:background 0.2s;
+}
+.metric-card:hover{background:rgba(255,255,255,0.16);}
+.metric-num{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:3rem;line-height:1;color:var(--white);
+  letter-spacing:-0.02em;margin-bottom:0.5rem;
+}
+.metric-num sup{font-size:1.2rem;opacity:0.7;}
+.metric-title{font-weight:600;font-size:0.85rem;color:rgba(255,255,255,0.95);margin-bottom:0.3rem;}
+.metric-desc{font-size:0.75rem;color:rgba(255,255,255,0.55);line-height:1.5;}
+
+/* ── EXPERIENCE ── */
+.exp-section{background:var(--white);}
+.exp-timeline{display:flex;flex-direction:column;}
+.exp-item{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:3rem;
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--light);
+}
+.exp-item:first-child{border-top:1px solid var(--light);}
+.exp-left{}
+.exp-co{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:1.3rem;line-height:1.1;margin-bottom:0.3rem;
+}
+.exp-period{font-size:0.72rem;color:var(--mid);margin-bottom:0.6rem;}
+.tag-dur{
+  display:inline-block;
+  background:var(--teal-light);color:var(--teal);
+  font-weight:600;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.25rem 0.65rem;border-radius:3px;
+  margin-bottom:0.5rem;
+}
+.tag-current{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  background:#fff0ed;color:var(--coral);
+  font-weight:600;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.25rem 0.65rem;border-radius:3px;
+}
+.tag-current::before{content:'●';font-size:0.45rem;animation:pulse 1.5s infinite;}
+.exp-right{}
+.exp-role{
+  font-weight:700;font-size:1.05rem;
+  margin-bottom:0.8rem;line-height:1.3;
+}
+.exp-desc{
+  font-size:0.87rem;color:var(--mid);line-height:1.75;
+  margin-bottom:1rem;max-width:580px;
+}
+.exp-desc strong{color:var(--ink);font-weight:600;}
+.exp-chips{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.chip{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.04em;
+  padding:0.3rem 0.7rem;
+  border-radius:100px;
+  border:1px solid var(--light);
+  color:var(--mid);background:var(--off);
+  transition:all 0.2s;cursor:default;
+}
+.chip:hover{background:var(--teal);color:var(--white);border-color:var(--teal);}
+
+/* ── SKILLS ── */
+.skills-section{background:var(--off);}
+.skills-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
+}
+.skill-card{
+  background:var(--white);
+  border:1px solid var(--light);
+  border-radius:10px;
+  padding:1.8rem;
+  transition:all 0.25s;
+}
+.skill-card:hover{border-color:var(--teal);box-shadow:0 8px 30px rgba(0,122,110,0.08);}
+.sc-icon{font-size:1.6rem;margin-bottom:1rem;}
+.sc-title{
+  font-weight:700;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.2rem;padding-bottom:0.8rem;
+  border-bottom:2px solid var(--teal-light);
+}
+.sc-list{display:flex;flex-direction:column;gap:0.5rem;}
+.sc-item{
+  font-size:0.82rem;color:var(--mid);
+  padding:0.3rem 0;
+  border-bottom:1px solid var(--ink-soft);
+  transition:color 0.2s;cursor:default;
+}
+.sc-item:last-child{border-bottom:none;}
+.sc-item:hover{color:var(--teal);}
+.sc-item.strong{color:var(--ink);font-weight:600;}
+
+/* ── PROJECTS ── */
+.projects-section{background:var(--white);}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.proj-card{
+  border:1px solid var(--light);border-radius:12px;
+  padding:2rem;
+  background:var(--white);
+  transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+.proj-card:hover{border-color:var(--teal);box-shadow:0 12px 40px rgba(0,122,110,0.1);transform:translateY(-3px);}
+.proj-accent{
+  position:absolute;top:0;left:0;right:0;height:4px;border-radius:12px 12px 0 0;
+}
+.pa-teal{background:var(--teal);}
+.pa-coral{background:var(--coral);}
+.pa-amber{background:var(--amber);}
+.proj-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.proj-yr{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--mid);
+}
+.proj-client{
+  font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--teal);background:var(--teal-light);
+  padding:0.2rem 0.6rem;border-radius:3px;
+}
+.proj-name{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:1.15rem;line-height:1.2;margin-bottom:0.7rem;
+}
+.proj-desc{font-size:0.83rem;color:var(--mid);line-height:1.7;margin-bottom:1.2rem;}
+.proj-desc strong{color:var(--ink);font-weight:600;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.pt{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  padding:0.25rem 0.6rem;
+  background:var(--off);border:1px solid var(--light);
+  border-radius:4px;color:var(--mid);
+}
+
+/* ── EDUCATION ── */
+.edu-section{background:var(--off);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3rem;}
+.edu-card{
+  background:var(--white);border:1px solid var(--light);
+  border-radius:10px;padding:1.8rem;
+  transition:all 0.25s;
+  border-left:4px solid transparent;
+}
+.edu-card:hover{border-left-color:var(--teal);}
+.edu-yr{
+  font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:0.6rem;
+}
+.edu-deg{font-weight:700;font-size:0.95rem;color:var(--ink);margin-bottom:0.3rem;}
+.edu-school{font-size:0.8rem;color:var(--mid);}
+.edu-note{
+  font-size:0.75rem;color:var(--teal);
+  margin-top:0.5rem;font-style:italic;
+}
+/* certs */
+.certs-title{
+  font-weight:600;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:1rem;margin-top:2rem;
+}
+.cert-list{display:flex;flex-direction:column;gap:2px;}
+.cert-row{
+  display:flex;align-items:center;gap:1.5rem;
+  background:var(--white);border:1px solid var(--light);
+  border-radius:6px;padding:1rem 1.5rem;
+  transition:all 0.2s;
+}
+.cert-row:hover{border-color:var(--teal);background:var(--teal-light);}
+.cert-yr{
+  font-family:'Fraunces',serif;font-weight:700;font-size:1rem;
+  color:var(--teal);min-width:38px;
+}
+.cert-name{font-size:0.83rem;font-weight:500;flex:1;color:var(--ink);}
+.cert-src{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--mid);
+}
+/* langs */
+.langs-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:2rem;
+}
+.lang-card{
+  background:var(--white);border:1px solid var(--light);
+  border-radius:8px;padding:1.5rem;
+  text-align:center;transition:all 0.2s;
+}
+.lang-card:hover{border-color:var(--teal);}
+.lang-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;margin-bottom:0.3rem;}
+.lang-lv{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);}
+.lang-bar{height:3px;background:var(--light);border-radius:2px;margin-top:0.8rem;overflow:hidden;}
+.lang-fill{height:100%;border-radius:2px;background:var(--teal);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.5);
+  padding:3rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-brand .fn{
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;
+  color:var(--white);margin-bottom:0.3rem;
+}
+.footer-brand .ft{font-size:0.75rem;letter-spacing:0.05em;}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{
+  font-size:0.78rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--white);}
+
+/* ── LANG ── */
+[data-lang]{display:block;}
+body.en [data-lang="fr"]{display:none;}
+body.en [data-lang="en"]{display:block;}
+body.fr [data-lang="en"]{display:none;}
+body.fr [data-lang="fr"]{display:block;}
+[data-lang="en"]{display:none;}
+[data-lang="fr"]{display:block;}
+span[data-lang]{display:inline;}
+body.en span[data-lang="fr"]{display:none;}
+body.en span[data-lang="en"]{display:inline;}
+body.fr span[data-lang="en"]{display:none;}
+body.fr span[data-lang="fr"]{display:inline;}
+
+@media(max-width:900px){
+  .topbar{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 4rem;}
+  .hero-card{display:none;}
+  .about-grid,.exp-item,.skills-grid,.proj-grid,.edu-grid,.langs-grid,.metrics-grid{grid-template-columns:1fr;}
+  .exp-item{gap:1rem;}
+  section,.metrics-section{padding:4rem 1.5rem;}
+}
+</style>
+</head>
+<body class="fr">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">Amadou<span>.</span></div>
+  <nav class="nav-links">
+    <a href="#about" data-lang="fr">À propos</a>
+    <a href="#about" data-lang="en">About</a>
+    <a href="#experience" data-lang="fr">Expériences</a>
+    <a href="#experience" data-lang="en">Experience</a>
+    <a href="#skills" data-lang="fr">Compétences</a>
+    <a href="#skills" data-lang="en">Skills</a>
+    <a href="#education" data-lang="fr">Formation</a>
+    <a href="#education" data-lang="en">Education</a>
+    <div class="lang-toggle">
+      <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span data-lang="fr">Disponible · Lyon, France</span>
+      <span data-lang="en">Open to opportunities · Lyon, France</span>
+    </div>
+    <h1 class="hero-name">
+      Amadou<br/>
+      <em>Gueye</em>
+    </h1>
+    <p class="hero-tagline" data-lang="fr">
+      <strong>Chef de Projet IT & Transformation Digitale</strong> avec 5 ans d'expérience chez des grands comptes comme Orange et SFR. Spécialisé en automatisation de processus, pilotage d'équipes et analyse de données.
+    </p>
+    <p class="hero-tagline" data-lang="en">
+      <strong>IT Project Manager & Digital Transformation</strong> specialist with 5 years' experience at major clients including Orange and SFR. Expert in process automation, team leadership and data analytics.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:amagueye97@gmail.com" class="btn-primary" data-lang="fr">Me contacter</a>
+      <a href="mailto:amagueye97@gmail.com" class="btn-primary" data-lang="en">Contact me</a>
+      <a href="https://www.linkedin.com/in/amadou-gueye" target="_blank" class="btn-secondary">LinkedIn →</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-stat">
+      <div class="hs-num">5<sup>+</sup></div>
+      <div class="hs-label">
+        <strong data-lang="fr">Années d'expérience</strong>
+        <strong data-lang="en">Years of experience</strong>
+        <span data-lang="fr">IT, Télécom & Data</span>
+        <span data-lang="en">IT, Telecom & Data</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="hs-num">50<sup>+</sup></div>
+      <div class="hs-label">
+        <strong data-lang="fr">Workflows déployés</strong>
+        <strong data-lang="en">Workflows deployed</strong>
+        <span data-lang="fr">Power Automate · Orange & SFR</span>
+        <span data-lang="en">Power Automate · Orange & SFR</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="hs-num">26<sup>+</sup></div>
+      <div class="hs-label">
+        <strong data-lang="fr">Personnes encadrées</strong>
+        <strong data-lang="en">People led</strong>
+        <span data-lang="fr">6 développeurs + 20 pilotes télécom</span>
+        <span data-lang="en">6 developers + 20 telecom operators</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="hs-num">3</div>
+      <div class="hs-label">
+        <strong data-lang="fr">Grands comptes</strong>
+        <strong data-lang="en">Major accounts</strong>
+        Orange · SFR · Adecco
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about-section" id="about">
+  <div class="eyebrow" data-lang="fr">À propos</div>
+  <div class="eyebrow" data-lang="en">About</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="heading" data-lang="fr">Ingénieur IT &<br/><em>Chef de Projet</em></h2>
+      <h2 class="heading" data-lang="en">IT Engineer &<br/><em>Project Manager</em></h2>
+      <div class="about-body" data-lang="fr">
+        <p>Diplômé de l'<strong>ESIGELEC</strong> (École d'Ingénieurs Généralistes), j'interviens au carrefour de la gestion de projet, de l'automatisation des processus et de la data. Mon parcours chez des opérateurs télécom comme <strong>Orange et SFR</strong> m'a permis de développer une expertise solide en pilotage de projets complexes, en gestion d'équipes pluridisciplinaires et en déploiement de solutions digitales à fort impact.</p>
+        <p>Chez Orange, en tant que <strong>Chef de Projet et Product Owner</strong>, j'ai déployé plus de <strong>50 workflows Power Automate</strong> et géré 5 applications métiers critiques, tout en encadrant une équipe de 26 personnes et en assurant la formation des utilisateurs à l'adoption des nouveaux outils.</p>
+        <p>Curieux, rigoureux et orienté résultats, je combime des compétences techniques en <strong>développement, data et automatisation</strong> avec une vision métier pour livrer des projets de qualité dans les délais impartis.</p>
+      </div>
+      <div class="about-body" data-lang="en">
+        <p>Graduate of <strong>ESIGELEC</strong> Engineering School, I work at the crossroads of project management, process automation, and data. My experience at major telecom operators such as <strong>Orange and SFR</strong> has enabled me to build solid expertise in managing complex projects, leading cross-functional teams, and deploying high-impact digital solutions.</p>
+        <p>At Orange, as <strong>Project Manager and Product Owner</strong>, I deployed more than <strong>50 Power Automate workflows</strong> and managed 5 critical business applications, while leading a team of 26 people and providing user training and change management support.</p>
+        <p>Curious, rigorous, and results-driven, I combine technical skills in <strong>development, data, and automation</strong> with a business mindset to deliver quality projects on time.</p>
+      </div>
+      <div class="about-contact" style="margin-top:2rem;">
+        <div class="contact-line"><div class="ci">📍</div><span data-lang="fr">Lyon, France · Ouvert au télétravail et aux déplacements</span><span data-lang="en">Lyon, France · Open to remote work and travel</span></div>
+        <div class="contact-line"><div class="ci">✉️</div><a href="mailto:amagueye97@gmail.com">amagueye97@gmail.com</a></div>
+        <div class="contact-line"><div class="ci">💼</div><a href="https://www.linkedin.com/in/amadou-gueye" target="_blank" data-lang="fr">Profil LinkedIn</a><a href="https://www.linkedin.com/in/amadou-gueye" target="_blank" data-lang="en">LinkedIn Profile</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="domains">
+        <div class="domain-item">
+          <div class="domain-icon d1">🗂</div>
+          <div>
+            <div class="domain-label" data-lang="fr">Gestion de Projet IT</div>
+            <div class="domain-label" data-lang="en">IT Project Management</div>
+            <div class="domain-sub" data-lang="fr">Agile/Scrum · Product Owner · COPIL · KPI · ITIL</div>
+            <div class="domain-sub" data-lang="en">Agile/Scrum · Product Owner · Steering · KPI · ITIL</div>
+          </div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-icon d2">⚙</div>
+          <div>
+            <div class="domain-label" data-lang="fr">Automatisation de Processus</div>
+            <div class="domain-label" data-lang="en">Process Automation</div>
+            <div class="domain-sub">Power Automate · Power Apps · VBA · SAP BO</div>
+          </div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-icon d3">📊</div>
+          <div>
+            <div class="domain-label">Data & Reporting</div>
+            <div class="domain-sub">Power BI · Python · Machine Learning · SQL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── METRICS ── -->
+<section class="metrics-section">
+  <div class="eyebrow">
+    <span data-lang="fr">Impact mesuré</span>
+    <span data-lang="en">Measurable impact</span>
+  </div>
+  <h2 class="heading" data-lang="fr">Des résultats<br/><em>concrets</em></h2>
+  <h2 class="heading" data-lang="en">Concrete<br/><em>results</em></h2>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-num">50<sup>+</sup></div>
+      <div class="metric-title" data-lang="fr">Workflows déployés</div>
+      <div class="metric-title" data-lang="en">Workflows deployed</div>
+      <div class="metric-desc" data-lang="fr">Automatisations Power Automate conçues, déployées et maintenues pour Orange et SFR, permettant d'optimiser les processus opérationnels et de réduire les tâches manuelles.</div>
+      <div class="metric-desc" data-lang="en">Power Automate workflows designed, deployed, and maintained for Orange and SFR, streamlining operational processes and reducing manual tasks.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">26<sup>+</sup></div>
+      <div class="metric-title" data-lang="fr">Personnes encadrées</div>
+      <div class="metric-title" data-lang="en">People managed</div>
+      <div class="metric-desc" data-lang="fr">Pilotage d'une équipe transversale composée de 6 développeurs et de plus de 20 pilotes télécom chez Orange, avec un fort enjeu de coordination et de qualité de service.</div>
+      <div class="metric-desc" data-lang="en">Led a cross-functional team of 6 developers and 20+ telecom operators at Orange, with a strong focus on coordination and service quality.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">5</div>
+      <div class="metric-title" data-lang="fr">Applications métiers</div>
+      <div class="metric-title" data-lang="en">Business applications</div>
+      <div class="metric-desc" data-lang="fr">Applications métiers déployées et maintenues en production chez Orange, couvrant des périmètres variés : suivi opérationnel, reporting et gestion des ressources.</div>
+      <div class="metric-desc" data-lang="en">Business apps deployed and maintained in production at Orange, covering operational tracking, reporting, and resource management.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">3</div>
+      <div class="metric-title" data-lang="fr">Sites web développés</div>
+      <div class="metric-title" data-lang="en">Web sites developed</div>
+      <div class="metric-desc" data-lang="fr">Portail RH (gestion des congés et plannings), plateforme e-commerce et site de gestion de données développés chez SFR pour digitaliser les processus internes.</div>
+      <div class="metric-desc" data-lang="en">HR portal (leave and schedule management), e-commerce platform, and data management site built at SFR to digitize internal processes.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">3</div>
+      <div class="metric-title" data-lang="fr">Grands comptes</div>
+      <div class="metric-title" data-lang="en">Major clients</div>
+      <div class="metric-desc" data-lang="fr">Interventions chez Orange, SFR et Adecco — trois acteurs majeurs dans les télécommunications, les services IT et les ressources humaines.</div>
+      <div class="metric-desc" data-lang="en">Assignments at Orange, SFR, and Adecco — three major players in telecommunications, IT services, and human resources.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">5<sup>+</sup></div>
+      <div class="metric-title" data-lang="fr">Années d'expérience</div>
+      <div class="metric-title" data-lang="en">Years of experience</div>
+      <div class="metric-desc" data-lang="fr">Un parcours progressif alliant ingénierie télécom, data science, automatisation et gestion de projet, couronné par une certification Agile et plusieurs certifications Microsoft.</div>
+      <div class="metric-desc" data-lang="en">A progressive career path combining telecom engineering, data science, automation, and project management, backed by Agile and Microsoft certifications.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section class="exp-section" id="experience">
+  <div class="eyebrow" data-lang="fr">Expériences professionnelles</div>
+  <div class="eyebrow" data-lang="en">Professional experience</div>
+  <h2 class="heading" data-lang="fr">Parcours<br/><em>& réalisations</em></h2>
+  <h2 class="heading" data-lang="en">Career<br/><em>& achievements</em></h2>
+
+  <div class="exp-timeline">
+
+    <!-- Orange -->
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-co">Orange</div>
+        <div class="exp-period" data-lang="fr">Avril 2024 — Aujourd'hui</div>
+        <div class="exp-period" data-lang="en">April 2024 — Present</div>
+        <div class="tag-dur">2 <span data-lang="fr">ans</span><span data-lang="en">yrs</span></div><br/>
+        <div class="tag-current" data-lang="fr">En poste</div>
+        <div class="tag-current" data-lang="en">Current</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role" data-lang="fr">Chef de Projet IT · Product Owner Automatisation — Synchrone</div>
+        <div class="exp-role" data-lang="en">IT Project Manager · Automation Product Owner — Synchrone</div>
+        <p class="exp-desc" data-lang="fr">
+          En mission transverse au sein du service GOSS d'Orange, j'assure simultanément les rôles de <strong>Chef de Projet Télécom</strong> et de <strong>Product Owner</strong> sur le périmètre d'automatisation.<br/><br/>
+          En tant que Chef de Projet, j'analyse les besoins des parties prenantes (DSI, DISU, équipes métiers), coordonne les intervenants, assure le suivi des délais et de la qualité, gère les risques et produis des tableaux de bord opérationnels pour détecter les anomalies.<br/><br/>
+          En tant que Product Owner, j'ai piloté le déploiement de <strong>plus de 50 workflows Power Automate</strong> et de <strong>5 applications métiers</strong>, assuré la migration vers un nouvel environnement dédié, et géré le backlog en collaboration avec les équipes de développement. J'encadre une équipe composée de <strong>6 développeurs</strong> et de <strong>plus de 20 pilotes télécom</strong>.<br/><br/>
+          J'ai également pris en charge la <strong>transformation et la valorisation des données</strong> (KPIs, reportings, stratégie de suivi du matériel), ainsi que la <strong>formation des utilisateurs</strong> à Power Automate et la conduite du changement pour favoriser l'adoption des nouveaux outils.
+        </p>
+        <p class="exp-desc" data-lang="en">
+          On a cross-functional assignment within Orange's GOSS department, I hold both the roles of <strong>Telecom Project Manager</strong> and <strong>Product Owner</strong> for the automation scope.<br/><br/>
+          As Project Manager, I analyse stakeholder needs (IT division, business teams), coordinate contributors, track timelines and quality, manage risks, and build operational dashboards to detect inconsistencies.<br/><br/>
+          As Product Owner, I led the deployment of <strong>50+ Power Automate workflows</strong> and <strong>5 business applications</strong>, oversaw the migration to a dedicated environment, and managed the backlog with development teams. I lead a team of <strong>6 developers</strong> and <strong>20+ telecom operators</strong>.<br/><br/>
+          I also handle <strong>data transformation and reporting</strong> (KPIs, dashboards, asset tracking strategy), and <strong>user training</strong> on Power Automate to support tool adoption and change management.
+        </p>
+        <div class="exp-chips">
+          <span class="chip">Power Automate</span><span class="chip">Agile / Scrum</span><span class="chip">Product Owner</span><span class="chip">Power BI</span><span class="chip">Jira</span><span class="chip">ITIL</span><span class="chip">Figma</span><span class="chip" data-lang="fr">Conduite du changement</span><span class="chip" data-lang="en">Change management</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Akkodis / Adecco -->
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-co">Akkodis</div>
+        <div class="exp-period" data-lang="fr">Novembre 2023 — Avril 2024</div>
+        <div class="exp-period" data-lang="en">November 2023 — April 2024</div>
+        <div class="tag-dur">6 <span data-lang="fr">mois</span><span data-lang="en">months</span></div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Data Scientist — Adecco</div>
+        <p class="exp-desc" data-lang="fr">
+          Conception et développement d'un outil décisionnel pour les équipes RH d'Adecco permettant d'<strong>estimer le salaire d'un candidat</strong> à partir de son profil. Le projet couvre l'ensemble de la chaîne data : collecte et traitement des données, sélection et entraînement des modèles de machine learning, évaluation des performances, puis déploiement d'une application web interactive via <strong>Streamlit</strong>.
+        </p>
+        <p class="exp-desc" data-lang="en">
+          Designed and developed a decision-support tool for Adecco's HR teams to <strong>estimate candidate salaries</strong> based on their profiles. The project spans the full data pipeline: data collection and processing, machine learning model selection and training, performance evaluation, and deployment as an interactive web application using <strong>Streamlit</strong>.
+        </p>
+        <div class="exp-chips">
+          <span class="chip">Python</span><span class="chip">Machine Learning</span><span class="chip">Streamlit</span><span class="chip">Agile</span><span class="chip" data-lang="fr">Analyse de données</span><span class="chip" data-lang="en">Data analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SFR IT Consultant -->
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-co">SFR</div>
+        <div class="exp-period" data-lang="fr">Mars 2022 — Avril 2024</div>
+        <div class="exp-period" data-lang="en">March 2022 — April 2024</div>
+        <div class="tag-dur">2 <span data-lang="fr">ans</span><span data-lang="en">years</span></div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role" data-lang="fr">IT Consultant · Process & Outil Manager — Akkodis</div>
+        <div class="exp-role" data-lang="en">IT Consultant · Process & Tool Manager — Akkodis</div>
+        <p class="exp-desc" data-lang="fr">
+          En appui à l'équipe Supervision de SFR, j'ai conçu et développé plusieurs outils internes destinés à améliorer l'efficacité opérationnelle. J'ai notamment développé <strong>3 sites web</strong> : un portail RH permettant aux collaborateurs de gérer leurs congés et consulter leur planning, une plateforme e-commerce, et un site de gestion de données.<br/><br/>
+          J'ai également mis en place des <strong>flux Power Automate</strong> pour le suivi des astreintes et l'envoi d'alertes météo, des <strong>scripts VBA</strong> pour automatiser la production de reportings par e-mail, et des <strong>requêtes SAP BO</strong> pour faciliter le suivi des activités. La mission incluait aussi la mise à jour de la documentation interne et la préparation des audits.
+        </p>
+        <p class="exp-desc" data-lang="en">
+          Supporting SFR's Supervision team, I designed and built several internal tools to improve operational efficiency. I developed <strong>3 websites</strong>: an HR portal for leave and schedule management, an e-commerce platform, and a data management site.<br/><br/>
+          I also set up <strong>Power Automate flows</strong> for on-call tracking and weather alerts, <strong>VBA scripts</strong> to automate reporting by email, and <strong>SAP BO queries</strong> to streamline activity monitoring. The assignment also included updating internal documentation and preparing for compliance audits.
+        </p>
+        <div class="exp-chips">
+          <span class="chip">Power Automate</span><span class="chip">Power Apps</span><span class="chip">HTML / CSS / PHP</span><span class="chip">VBA</span><span class="chip">SAP BO</span><span class="chip">PhpMyAdmin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SFR Alternant -->
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-co">SFR</div>
+        <div class="exp-period" data-lang="fr">Septembre 2020 — Septembre 2021</div>
+        <div class="exp-period" data-lang="en">September 2020 — September 2021</div>
+        <div class="tag-dur">1 <span data-lang="fr">an</span><span data-lang="en">year</span></div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role" data-lang="fr">Alternant Ingénieur Télécom — Département Data Mobile</div>
+        <div class="exp-role" data-lang="en">Telecom Engineering Intern — Mobile Data Department</div>
+        <p class="exp-desc" data-lang="fr">
+          Au sein du département Data Mobile de SFR, j'ai contribué à l'amélioration des performances réseau en participant au déploiement d'une <strong>solution de sondes actives</strong> permettant de mesurer la performance IP du réseau en conditions réelles. J'ai assuré la maintenance et l'optimisation des <strong>scripts Python</strong> générant la topologie des équipements de transmission, et j'ai participé au processus d'<strong>auto-provisioning des sondes 5G</strong>. J'ai également analysé les données IP issues des mesures terrain et du crowdsourcing pour en extraire des insights opérationnels.
+        </p>
+        <p class="exp-desc" data-lang="en">
+          Within SFR's Mobile Data department, I contributed to network performance improvement by participating in the deployment of an <strong>active probe solution</strong> to measure IP network performance under real conditions. I maintained and optimised <strong>Python scripts</strong> generating network equipment topology, and took part in the <strong>5G probe auto-provisioning</strong> process. I also analysed IP data from field measurements and crowdsourcing to extract operational insights.
+        </p>
+        <div class="exp-chips">
+          <span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">5G / IP</span><span class="chip" data-lang="fr">Gestion de projet</span><span class="chip" data-lang="en">Project management</span><span class="chip" data-lang="fr">Télécommunications</span><span class="chip" data-lang="en">Telecommunications</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Volkeno -->
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-co">Volkeno</div>
+        <div class="exp-period" data-lang="fr">Juillet — Août 2020</div>
+        <div class="exp-period" data-lang="en">July — August 2020</div>
+        <div class="tag-dur" data-lang="fr">2 mois · Stage</div>
+        <div class="tag-dur" data-lang="en">2 months · Internship</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role" data-lang="fr">Développeur Full Stack</div>
+        <div class="exp-role" data-lang="en">Full Stack Developer</div>
+        <p class="exp-desc" data-lang="fr">
+          Au sein de cette société de conseil spécialisée dans la <strong>digitalisation des entreprises sénégalaises</strong>, j'ai développé plusieurs plateformes web : un site e-commerce complet et une plateforme d'accès à des données sectorielles (location de véhicules, annuaires…). J'ai également découvert et mis en pratique l'<strong>architecture microservices</strong> avec les frameworks Flask et Django.
+        </p>
+        <p class="exp-desc" data-lang="en">
+          At this consultancy specialising in the <strong>digitalisation of Senegalese businesses</strong>, I developed several web platforms: a full e-commerce site and a sectoral data access platform (vehicle rental, directories…). I also learned and applied <strong>microservices architecture</strong> using Flask and Django frameworks.
+        </p>
+        <div class="exp-chips">
+          <span class="chip">Flask</span><span class="chip">Django</span><span class="chip">Python</span><span class="chip">Microservices</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section class="skills-section" id="skills">
+  <div class="eyebrow" data-lang="fr">Compétences</div>
+  <div class="eyebrow" data-lang="en">Skills</div>
+  <h2 class="heading" data-lang="fr">Expertise<br/><em>technique & métier</em></h2>
+  <h2 class="heading" data-lang="en">Technical &<br/><em>business expertise</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="sc-icon">🗂</div>
+      <div class="sc-title" data-lang="fr">Gestion de projet</div>
+      <div class="sc-title" data-lang="en">Project management</div>
+      <div class="sc-list">
+        <div class="sc-item strong">Agile / Scrum</div>
+        <div class="sc-item strong">Product Owner</div>
+        <div class="sc-item strong" data-lang="fr">Gestion de backlog</div>
+        <div class="sc-item strong" data-lang="en">Backlog management</div>
+        <div class="sc-item">COPIL · Reporting · KPI</div>
+        <div class="sc-item">ITIL</div>
+        <div class="sc-item" data-lang="fr">Gestion des risques</div>
+        <div class="sc-item" data-lang="en">Risk management</div>
+        <div class="sc-item" data-lang="fr">Conduite du changement</div>
+        <div class="sc-item" data-lang="en">Change management</div>
+        <div class="sc-item">Jira · Figma</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sc-icon">⚙</div>
+      <div class="sc-title">Power Platform</div>
+      <div class="sc-list">
+        <div class="sc-item strong">Power Automate</div>
+        <div class="sc-item strong">Power BI</div>
+        <div class="sc-item strong">Power Apps</div>
+        <div class="sc-item">Power Virtual Agents</div>
+        <div class="sc-item">SAP BusinessObjects</div>
+        <div class="sc-item">VBA</div>
+        <div class="sc-item">Microsoft 365</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">Data & Dev</div>
+      <div class="sc-list">
+        <div class="sc-item strong">Python</div>
+        <div class="sc-item strong">Machine Learning</div>
+        <div class="sc-item">Streamlit · Flask · Django</div>
+        <div class="sc-item">SQL · PostgreSQL · MySQL</div>
+        <div class="sc-item">HTML · CSS · PHP</div>
+        <div class="sc-item">Oracle · SQLite</div>
+        <div class="sc-item" data-lang="fr">Analyse de données</div>
+        <div class="sc-item" data-lang="en">Data analysis</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sc-icon">📡</div>
+      <div class="sc-title" data-lang="fr">Systèmes & Télécom</div>
+      <div class="sc-title" data-lang="en">Systems & Telecom</div>
+      <div class="sc-list">
+        <div class="sc-item strong" data-lang="fr">Télécommunications</div>
+        <div class="sc-item strong" data-lang="en">Telecommunications</div>
+        <div class="sc-item">Linux · Windows</div>
+        <div class="sc-item">PuTTY</div>
+        <div class="sc-item">5G · IP</div>
+        <div class="sc-item" data-lang="fr">Réseaux IP</div>
+        <div class="sc-item" data-lang="en">IP Networks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section class="edu-section" id="education">
+  <div class="eyebrow" data-lang="fr">Formation & Certifications</div>
+  <div class="eyebrow" data-lang="en">Education & Certifications</div>
+  <h2 class="heading" data-lang="fr">Parcours<br/><em>académique</em></h2>
+  <h2 class="heading" data-lang="en">Academic<br/><em>background</em></h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-yr">2018 – 2021</div>
+      <div class="edu-deg" data-lang="fr">Diplôme d'Ingénieur Généraliste</div>
+      <div class="edu-deg" data-lang="en">General Engineering Degree</div>
+      <div class="edu-school">ESIGELEC · Rouen, France</div>
+      <div class="edu-note" data-lang="fr">Spécialisation Ingénierie d'affaires · Informatique & Réseaux · Membre de l'association africaine</div>
+      <div class="edu-note" data-lang="en">Specialisation in Business Engineering · IT & Networks · African student association member</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-yr">2016 – 2018</div>
+      <div class="edu-deg" data-lang="fr">Classes Préparatoires aux Grandes Écoles</div>
+      <div class="edu-deg" data-lang="en">Preparatory Classes (Grandes Écoles)</div>
+      <div class="edu-school">ESMT · Dakar, Sénégal</div>
+      <div class="edu-note" data-lang="fr">Président du bureau des étudiants · Organisation d'événements extra-scolaires</div>
+      <div class="edu-note" data-lang="en">Student office president · Extra-curricular events organiser</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-yr">2015 – 2016</div>
+      <div class="edu-deg" data-lang="fr">Baccalauréat Scientifique</div>
+      <div class="edu-deg" data-lang="en">Scientific Baccalaureate</div>
+      <div class="edu-school" data-lang="fr">Cours privée Anne Marie Javouhey · Dakar, Sénégal</div>
+      <div class="edu-school" data-lang="en">Anne Marie Javouhey Private School · Dakar, Senegal</div>
+    </div>
+  </div>
+
+  <div class="certs-title" data-lang="fr">Certifications professionnelles</div>
+  <div class="certs-title" data-lang="en">Professional certifications</div>
+  <div class="cert-list">
+    <div class="cert-row">
+      <div class="cert-yr">2025</div>
+      <div class="cert-name">Agile Fundamentals</div>
+      <div class="cert-src">—</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-yr">2023</div>
+      <div class="cert-name">Microsoft Certified: Power Platform Fundamentals</div>
+      <div class="cert-src">Microsoft</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-yr">2023</div>
+      <div class="cert-name">Microsoft Power Apps</div>
+      <div class="cert-src">Udemy</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-yr">2022</div>
+      <div class="cert-name" data-lang="fr">Gestion de projet : devenir un chef de projet performant</div>
+      <div class="cert-name" data-lang="en">Project Management: Becoming a High-Performing PM</div>
+      <div class="cert-src">Udemy</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-yr">2022</div>
+      <div class="cert-name">SAP BI / SAP BusinessObjects</div>
+      <div class="cert-src">Udemy</div>
+    </div>
+  </div>
+
+  <div class="certs-title" style="margin-top:2rem" data-lang="fr">Langues</div>
+  <div class="certs-title" style="margin-top:2rem" data-lang="en">Languages</div>
+  <div class="langs-grid">
+    <div class="lang-card">
+      <div class="lang-name">Français</div>
+      <div class="lang-lv" data-lang="fr">Courant — Langue maternelle</div>
+      <div class="lang-lv" data-lang="en">Fluent — Native</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">English</div>
+      <div class="lang-lv" data-lang="fr">Courant — Professionnel</div>
+      <div class="lang-lv" data-lang="en">Fluent — Professional</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:88%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Español</div>
+      <div class="lang-lv" data-lang="fr">Notions de base</div>
+      <div class="lang-lv" data-lang="en">Basic knowledge</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:30%;background:var(--amber)"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">
+    <div class="fn">Amadou Gueye</div>
+    <div class="ft" data-lang="fr">Chef de Projet IT · Lyon, France</div>
+    <div class="ft" data-lang="en">IT Project Manager · Lyon, France</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:amagueye97@gmail.com">amagueye97@gmail.com</a>
+    <a href="https://www.linkedin.com/in/amadou-gueye" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.body.className=l;
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-en').classList.toggle('active',l==='en');
+  document.documentElement.lang=l;
+}
+setLang('fr');
+</script>
+</body>
+</html>
